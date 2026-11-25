@@ -1,0 +1,9 @@
+# Exemple d'extrait du journal (journalctl) du serveur du cabinet, cours 026.
+# A utiliser seulement si ta VM a ete reinitialisee et que tu n'as plus tes traces.
+# Echec de connexion au compte verrouille de Maxime :
+mars 16 09:41:02 srv-brevant su[3310]: FAILED SU (to maxime) sysadmin on pts/0
+# Retrait de Lea du groupe sudo :
+mars 16 09:52:37 srv-brevant sudo[3351]:  sysadmin : PWD=/home/sysadmin ; USER=root ; COMMAND=/usr/sbin/deluser lea sudo
+# Verrouillage et expiration du compte de Maxime :
+mars 16 09:55:10 srv-brevant usermod[3380]: lock user 'maxime' password
+mars 16 09:55:10 srv-brevant usermod[3380]: change user 'maxime' expiration from 'never' to '1970-01-02'

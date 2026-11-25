@@ -1,0 +1,55 @@
+Dossier de preuves — enquête du cabinet Brévant (cours 028)
+===========================================================
+
+Ce dossier rassemble les journaux remis à l'enquête par les fournisseurs du
+cabinet et relevés sur ses serveurs. Il te permet de reconstituer la
+chronologie de l'attaque, même si ta VM a été réinitialisée depuis les cours
+précédents.
+
+Tout est inventé : personnes, clients, adresses, montants. Les domaines se
+terminent par « .example » et les adresses IP appartiennent aux plages
+réservées à la documentation (RFC 5737). Aucune ne désigne une machine réelle.
+
+
+Ce que contient le dossier
+--------------------------
+
+- journal-vpn.csv
+    Connexions au VPN du compte « lea », fournies par l'hébergeur du VPN.
+    Colonnes : debut_utc, fin_utc, compte, adresse_ip.
+    HORODATAGES EN UTC (temps universel), sans décalage horaire.
+
+- journal-messagerie.csv
+    Connexions et envois de la boîte « contact@ », fournis par l'hébergeur de
+    la messagerie.
+    Colonnes : horodatage_utc, evenement, compte, adresse_ip, destinataire.
+    HORODATAGES EN UTC.
+
+- acces-portail.log
+    Journal d'accès (format Apache) du serveur qui héberge le portail des
+    clients, relevé sur place.
+    HORODATAGES EN HEURE LOCALE (+0100).
+    ATTENTION : à la collecte, l'horloge de ce serveur AVANÇAIT DE 4 MINUTES
+    sur l'heure réelle (le serveur n'était pas synchronisé par NTP). Un
+    événement horodaté 14 h 04 dans ce fichier s'est donc produit à 14 h 00.
+
+- entetes-faux-rib/
+    En-têtes de trois des courriels au faux RIB envoyés aux clients
+    (échantillon). Le champ « X-Originating-IP » donne l'adresse d'envoi.
+
+- exemples-sans-vm/
+    À n'utiliser QUE si ta VM a été réinitialisée et que tu n'as plus tes
+    propres traces des cours 026 et 027 :
+      - journalctl-extrait.txt : extrait du journal du serveur de fichiers
+        (tes actions du cours 026) ;
+      - mes-requetes-access.log : tes requêtes d'injection du cours 027.
+
+
+Rappels utiles
+--------------
+
+- UTC est l'heure de référence mondiale. L'heure locale en France, en hiver,
+  est UTC + 1 heure (fuseau +0100). Voir la page « Représenter le temps en
+  informatique : UTC, fuseaux horaires et horodatage ».
+- L'adresse de l'escroc, trouvée dans les courriels du cours 025, est
+  198.51.100.77. La box de Léa, chez elle, est 192.0.2.140.

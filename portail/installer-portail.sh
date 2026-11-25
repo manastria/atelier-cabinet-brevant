@@ -9,7 +9,7 @@
 #   sudo bash installer-portail.sh --corrige  version corrigée (partie 4)
 #
 # Le script :
-#   - installe les paquets manquants (Apache, PHP, module SQLite de PHP) :
+#   - installe les paquets manquants (Apache, PHP, SQLite) :
 #     il faut un accès à Internet la première fois ;
 #   - n'ouvre le site qu'à la VM elle-même (adresse 127.0.0.1) : personne
 #     d'autre sur le réseau ne peut l'atteindre ;
@@ -39,7 +39,7 @@ ICI=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 NOM=depot.cabinet-brevant.example
 SITE=/var/www/portail
 DONNEES=/var/lib/portail
-PAQUETS=(apache2 libapache2-mod-php php-cli php-sqlite3)
+PAQUETS=(apache2 libapache2-mod-php php-cli php-sqlite3 sqlite3)
 
 if [[ $VERSION == corrige ]]; then
   SOURCE="$ICI/site-corrige"
